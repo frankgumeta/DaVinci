@@ -10,6 +10,7 @@ permissions:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
   DAVINCI_XCODE_VERSION: '27.0'
   DAVINCI_XCODE_BUILD: '27A266a'
   DAVINCI_SWIFT_VERSION: '6.4'
