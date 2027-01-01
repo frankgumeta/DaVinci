@@ -268,15 +268,15 @@ extension SnapshotTester {
             )
         }
 
-        try FileManager.default.createDirectory(
-            at: failuresDirectory,
-            withIntermediateDirectories: true
-        )
-
         let basename = URL(fileURLWithPath: filename).deletingPathExtension().lastPathComponent
-        let expectedURL = failuresDirectory.appendingPathComponent("\(basename)-expected.png")
-        let receivedURL = failuresDirectory.appendingPathComponent("\(basename)-received.png")
-        let diffURL = failuresDirectory.appendingPathComponent("\(basename)-diff.png")
+        let attemptDirectory = failuresDirectory
+            .appendingPathComponent(basename)
+            .appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: attemptDirectory, withIntermediateDirectories: true)
+
+        let expectedURL = attemptDirectory.appendingPathComponent("\(basename)-expected.png")
+        let receivedURL = attemptDirectory.appendingPathComponent("\(basename)-received.png")
+        let diffURL = attemptDirectory.appendingPathComponent("\(basename)-diff.png")
         let diffBytes = makeDiffBytes(expected: expected, received: received, tolerance: tolerance)
         let diffData = try pngData(
             bytes: diffBytes,

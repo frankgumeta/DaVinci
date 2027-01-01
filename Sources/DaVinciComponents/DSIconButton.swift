@@ -41,6 +41,7 @@ public struct DSIconButton: View {
     }
 
     @Environment(\.dsTheme) private var theme
+    @Environment(\.locale) private var locale
 
     private let symbol: DSSymbol
     private let accessibilityTitle: String
@@ -97,11 +98,12 @@ public struct DSIconButton: View {
                     resolvedShape.stroke(style.borderColor, lineWidth: style.borderWidth)
                 }
             }
+            .frame(minWidth: minimumHitDimension, minHeight: minimumHitDimension)
+            .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle(duration: theme.motion.fast))
         .disabled(!accessibilityDescriptor.isEnabled)
         .opacity(isDisabled ? OpacityTokens.disabled : 1.0)
-        .frame(minWidth: minimumHitDimension, minHeight: minimumHitDimension)
         .modifier(DSAccessibilityModifier(descriptor: accessibilityDescriptor))
     }
 
@@ -123,7 +125,7 @@ public struct DSIconButton: View {
     internal var accessibilityDescriptor: DSAccessibilityDescriptor {
         DSAccessibilityDescriptor(
             label: accessibilityTitle,
-            value: isLoading ? DSLocalizedStrings.value(.loading) : nil,
+            value: isLoading ? DSLocalizedStrings.value(.loading, localeIdentifier: locale.identifier) : nil,
             hint: accessibilityHint,
             traits: isLoading ? [.isButton, .updatesFrequently] : .isButton,
             isEnabled: !isDisabled && !isLoading

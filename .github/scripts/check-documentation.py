@@ -72,6 +72,7 @@ def find_removed_api_references(root: Path) -> list[str]:
 
 def validate_release_floor(root: Path) -> list[str]:
     readme = (root / "README.md").read_text(encoding="utf-8")
+    readme = re.sub(r"<!--.*?-->", "", readme, flags=re.S)
     policy_path = root / ".github" / "version-policy.json"
     if not policy_path.is_file():
         return [".github/version-policy.json: missing version policy source"]
@@ -79,11 +80,25 @@ def validate_release_floor(root: Path) -> list[str]:
     stable_version = policy.get("stableDependencyVersion")
     if not isinstance(stable_version, str) or not stable_version:
         return [".github/version-policy.json: stableDependencyVersion is required"]
-    if f'from: "{stable_version}"' not in readme:
-        return [
-            "README.md: installation example must start at the stable "
-            f"{stable_version} API floor"
-        ]
+    prerelease = policy.get("currentPreRelease")
+    if prerelease is not None and (not isinstance(prerelease, str) or not prerelease):
+        return [".github/version-policy.json: currentPreRelease must be a nonempty version or null"]
+    version = prerelease if prerelease is not None else stable_version
+    requirement = "exact" if prerelease is not None else "from"
+
+    # Read the first Swift example in the installation section. Requiring the
+    # dependency declaration at the start excludes prose and commented examples.
+    section = re.search(r"^### Swift Package Manager[ \t]*\n(.*?)(?=^#{1,3} |\Z)", readme, re.M | re.S)
+    if section is None:
+        return ["README.md: missing Swift Package Manager section"]
+    example = re.search(r"^```swift[ \t]*\n(.*?)^```[ \t]*$", section.group(1), re.M | re.S)
+    declaration = (
+        r'^\s*dependencies\s*:\s*\[\s*\.package\(\s*'
+        r'url\s*:\s*"https://github\.com/frankgumeta/DaVinci\.git"\s*,\s*'
+        rf'{requirement}\s*:\s*"{re.escape(version)}"\s*\)\s*,?\s*\]'
+    )
+    if not example or not re.match(declaration, example.group(1)):
+        return [f'README.md: install DaVinci with {requirement}: "{version}" in the Swift Package Manager example']
     return []
 
 

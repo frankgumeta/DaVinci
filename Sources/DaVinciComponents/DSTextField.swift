@@ -83,6 +83,7 @@ public struct DSTextField: View {
     }
 
     @Environment(\.dsTheme) private var theme
+    @Environment(\.locale) private var locale
     @Environment(\.isEnabled) private var environmentIsEnabled
 
     private let label: String
@@ -210,7 +211,10 @@ public struct DSTextField: View {
             if let symbol = leadingSymbol {
                 leadingAccessory(symbol)
             }
+            // On the field alone: applied to the whole row, SwiftUI hands the
+            // field's label and value to the clear button as well.
             inputField
+                .modifier(DSAccessibilityModifier(descriptor: accessibilityDescriptor))
             if let action = trailingAction, showsTrailingAction {
                 trailingAccessory(action)
             }
@@ -221,7 +225,6 @@ public struct DSTextField: View {
         .background(containerBackground)
         .clipShape(containerShape)
         .overlay(containerBorder)
-        .modifier(DSAccessibilityModifier(descriptor: accessibilityDescriptor))
         .onAppear(perform: enforceCharacterLimit)
     }
 
@@ -260,8 +263,8 @@ public struct DSTextField: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(DSLocalizedStrings.value(.clearText))
-            .accessibilityHint(DSLocalizedStrings.value(.clearTextHint))
+            .accessibilityLabel(DSLocalizedStrings.value(.clearText, localeIdentifier: locale.identifier))
+            .accessibilityHint(DSLocalizedStrings.value(.clearTextHint, localeIdentifier: locale.identifier))
         }
     }
 
@@ -391,13 +394,16 @@ extension DSTextField {
     }
 
     internal var resolvedAccessibilityValue: String {
-        let enteredValue = text.isEmpty ? (prompt ?? DSLocalizedStrings.value(.empty)) : text
+        let enteredValue = text.isEmpty
+            ? (prompt ?? DSLocalizedStrings.value(.empty, localeIdentifier: locale.identifier))
+            : text
         var parts = [enteredValue]
 
         if let limit = characterLimit {
             parts.append(
                 DSLocalizedStrings.format(
                     .characterProgressFormat,
+                    localeIdentifier: locale.identifier,
                     arguments: [min(text.count, limit), limit]
                 )
             )
@@ -405,7 +411,11 @@ extension DSTextField {
 
         if let message = fieldMessage, message.isError {
             parts.append(
-                DSLocalizedStrings.format(.errorFormat, arguments: [message.text])
+                DSLocalizedStrings.format(
+                    .errorFormat,
+                    localeIdentifier: locale.identifier,
+                    arguments: [message.text]
+                )
             )
         }
 

@@ -11,6 +11,7 @@
 "accessibility.loading" = "Loading";
 "accessibility.progress" = "Progress";
 "accessibility.progress.percent-format" = "%lld%%";
+"accessibility.segmented-control" = "Segmented control";
 "accessibility.selected" = "Selected";
 "accessibility.not-selected" = "Not selected";
 "accessibility.toggle" = "Toggle";

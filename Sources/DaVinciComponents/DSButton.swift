@@ -111,6 +111,7 @@ public struct DSButton: View {
     }
 
     @Environment(\.dsTheme) private var theme
+    @Environment(\.locale) private var locale
     @Environment(\.colorScheme) private var colorScheme
 
     private let title: String
@@ -194,7 +195,7 @@ public struct DSButton: View {
     internal var accessibilityDescriptor: DSAccessibilityDescriptor {
         DSAccessibilityDescriptor(
             label: accessibilityLabel ?? title,
-            value: isLoading ? DSLocalizedStrings.value(.loading) : nil,
+            value: isLoading ? DSLocalizedStrings.value(.loading, localeIdentifier: locale.identifier) : nil,
             hint: accessibilityHint,
             traits: isLoading ? [.isButton, .updatesFrequently] : .isButton,
             isEnabled: !isDisabled && !isLoading

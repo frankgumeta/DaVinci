@@ -52,3 +52,10 @@ iOS deployment target to 18.0. The 1.4.x LTS line remains on its dedicated
 `release/1.4.x` branch with its published Xcode 26.6 and Swift tools 6.3
 contract; fixes begin on the oldest affected supported line and are then
 forward-ported to 2.x.
+
+## Xcode 27.3 canary
+
+Run the suite and hosted checks on Xcode 27.3 as a separate canary. Record the
+candidate SHA, Xcode build, SDK, simulator runtime and differences from the
+Xcode 27.0 run. The release contract and snapshot baselines remain pinned to
+Xcode 27.0 (27A266a).

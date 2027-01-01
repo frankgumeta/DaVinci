@@ -53,6 +53,7 @@ import DaVinciTokens
 /// - Static loading state when Reduce Motion is enabled
 public struct DSProgressBar: View, Sendable {
     @Environment(\.dsTheme) private var theme
+    @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     internal let value: Double
@@ -192,15 +193,16 @@ public struct DSProgressBar: View, Sendable {
 
     internal var resolvedAccessibilityLabel: String {
         if let accessibilityLabel { return accessibilityLabel }
-        return label ?? DSLocalizedStrings.value(.progress)
+        return label ?? DSLocalizedStrings.value(.progress, localeIdentifier: locale.identifier)
     }
 
     internal var resolvedAccessibilityValue: String {
         if isIndeterminate {
-            return DSLocalizedStrings.value(.loading)
+            return DSLocalizedStrings.value(.loading, localeIdentifier: locale.identifier)
         }
         return DSLocalizedStrings.format(
             .progressPercentFormat,
+            localeIdentifier: locale.identifier,
             arguments: [Int(value * 100)]
         )
     }

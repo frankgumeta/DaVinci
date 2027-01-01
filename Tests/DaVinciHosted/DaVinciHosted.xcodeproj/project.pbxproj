@@ -1,0 +1,178 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DACA00000000000000000001 = {isa = PBXBuildFile; fileRef = DACA00000000000000000005; };
+		DACA00000000000000000002 = {isa = PBXBuildFile; fileRef = DACA00000000000000000006; };
+		DACA00000000000000000003 = {isa = PBXBuildFile; productRef = DACA00000000000000000019; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DACA00000000000000000004 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DACA00000000000000000010;
+			proxyType = 1;
+			remoteGlobalIDString = DACA00000000000000000011;
+			remoteInfo = DaVinciHosted;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		DACA00000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaVinciHostedApp.swift; sourceTree = "<group>"; };
+		DACA00000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaVinciHostedTests.swift; sourceTree = "<group>"; };
+		DACA00000000000000000007 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = DaVinciHosted.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DACA00000000000000000008 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = DaVinciHostedTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DACA00000000000000000009 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (DACA00000000000000000003);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DACA0000000000000000000A = {
+			isa = PBXGroup;
+			children = (DACA00000000000000000005, DACA00000000000000000006, DACA0000000000000000000B);
+			sourceTree = "<group>";
+		};
+		DACA0000000000000000000B = {
+			isa = PBXGroup;
+			children = (DACA00000000000000000007, DACA00000000000000000008);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXProject section */
+		DACA00000000000000000010 = {
+			isa = PBXProject;
+			attributes = {
+				TargetAttributes = {
+					DACA00000000000000000012 = {TestTargetID = DACA00000000000000000011; };
+				};
+			};
+			buildConfigurationList = DACA00000000000000000020;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			knownRegions = (en, Base);
+			mainGroup = DACA0000000000000000000A;
+			packageReferences = (DACA00000000000000000018);
+			productRefGroup = DACA0000000000000000000B;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (DACA00000000000000000011, DACA00000000000000000012);
+		};
+/* End PBXProject section */
+
+/* Begin PBXNativeTarget section */
+		DACA00000000000000000011 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DACA00000000000000000021;
+			buildPhases = (DACA00000000000000000013, DACA00000000000000000009);
+			buildRules = ();
+			dependencies = ();
+			name = DaVinciHosted;
+			packageProductDependencies = (DACA00000000000000000019);
+			productName = DaVinciHosted;
+			productReference = DACA00000000000000000007;
+			productType = "com.apple.product-type.application";
+		};
+		DACA00000000000000000012 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DACA00000000000000000022;
+			buildPhases = (DACA00000000000000000014);
+			buildRules = ();
+			dependencies = (DACA00000000000000000015);
+			name = DaVinciHostedTests;
+			productName = DaVinciHostedTests;
+			productReference = DACA00000000000000000008;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DACA00000000000000000013 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (DACA00000000000000000001);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DACA00000000000000000014 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (DACA00000000000000000002);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DACA00000000000000000015 = {
+			isa = PBXTargetDependency;
+			target = DACA00000000000000000011;
+			targetProxy = DACA00000000000000000004;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		DACA00000000000000000018 = {isa = XCLocalSwiftPackageReference; relativePath = "../.."; };
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DACA00000000000000000019 = {
+			isa = XCSwiftPackageProductDependency;
+			package = DACA00000000000000000018;
+			productName = DaVinciComponents;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+/* Begin XCConfigurationList section */
+		DACA00000000000000000020 = {isa = XCConfigurationList; buildConfigurations = (DACA00000000000000000023); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		DACA00000000000000000021 = {isa = XCConfigurationList; buildConfigurations = (DACA00000000000000000024); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		DACA00000000000000000022 = {isa = XCConfigurationList; buildConfigurations = (DACA00000000000000000025); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+/* End XCConfigurationList section */
+
+/* Begin XCBuildConfiguration section */
+		DACA00000000000000000023 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DACA00000000000000000024 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.davinci.HostedChecks;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		DACA00000000000000000025 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = com.davinci.HostedChecks.Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = DaVinciHosted;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+	};
+	rootObject = DACA00000000000000000010;
+}

@@ -126,16 +126,35 @@ struct SnapshotComparatorTests {
             expectedData: expected,
             receivedData: received
         )
-        defer {
-            try? FileManager.default.removeItem(at: artifacts.expected)
-            try? FileManager.default.removeItem(at: artifacts.received)
-            try? FileManager.default.removeItem(at: artifacts.diff)
-        }
+        defer { try? FileManager.default.removeItem(at: artifacts.expected.deletingLastPathComponent()) }
 
         #expect(FileManager.default.fileExists(atPath: artifacts.expected.path))
         #expect(FileManager.default.fileExists(atPath: artifacts.received.path))
         #expect(FileManager.default.fileExists(atPath: artifacts.diff.path))
         #expect((try? Data(contentsOf: artifacts.diff).isEmpty) == false)
+    }
+
+    @Test func retryPreservesFirstFailureArtifacts() throws {
+        let size = CGSize(width: 10, height: 10)
+        let expected = solidImageData(color: .systemRed, size: size)
+        let first = solidImageData(color: .systemBlue, size: size)
+        let second = solidImageData(color: .systemGreen, size: size)
+        let name = "comparator-retry-test.png"
+
+        let firstArtifacts = try SnapshotTester.writeFailureArtifacts(
+            named: name, expectedData: expected, receivedData: first
+        )
+        defer { try? FileManager.default.removeItem(at: firstArtifacts.expected.deletingLastPathComponent()) }
+        let secondArtifacts = try SnapshotTester.writeFailureArtifacts(
+            named: name, expectedData: expected, receivedData: second
+        )
+        defer { try? FileManager.default.removeItem(at: secondArtifacts.expected.deletingLastPathComponent()) }
+
+        #expect(firstArtifacts.received != secondArtifacts.received)
+        #expect(try Data(contentsOf: firstArtifacts.received) == first)
+        #expect(try Data(contentsOf: secondArtifacts.received) == second)
+        #expect(FileManager.default.fileExists(atPath: firstArtifacts.diff.path))
+        #expect(FileManager.default.fileExists(atPath: secondArtifacts.diff.path))
     }
 
     private func solidImageData(color: UIColor, size: CGSize) -> Data {

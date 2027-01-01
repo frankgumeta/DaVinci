@@ -1,6 +1,9 @@
+from contextlib import redirect_stderr, redirect_stdout
+import io
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import importlib.util
@@ -19,6 +22,19 @@ class DocumentationDiagnosticsTests(unittest.TestCase):
         path.parent.mkdir(parents=True)
         path.write_text(json.dumps({"diagnostics": diagnostics}), encoding="utf-8")
 
+    def test_gate_requires_a_diagnostics_file_even_for_a_clean_build(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = io.StringIO()
+            with patch("sys.argv", ["check-documentation-diagnostics.py", directory]):
+                with redirect_stderr(output):
+                    self.assertEqual(check_documentation_diagnostics.main(), 2)
+                self.assertIn("No DocC diagnostics files", output.getvalue())
+                self.write_payload(root, [])
+                with redirect_stdout(output):
+                    self.assertEqual(check_documentation_diagnostics.main(), 0)
+                self.assertIn("1 diagnostics files scanned", output.getvalue())
+
     def test_own_warning_fails(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -33,7 +49,9 @@ class DocumentationDiagnosticsTests(unittest.TestCase):
                     }
                 ],
             )
-            self.assertEqual(check_documentation_diagnostics.owned_failures(root), [
+            self.assertEqual(check_documentation_diagnostics.owned_failures(
+                check_documentation_diagnostics.diagnostics_files(root)
+            ), [
                 "/repo/Sources/DaVinciComponents/DSButton.swift:12: warning: unresolved topic"
             ])
 
@@ -50,7 +68,9 @@ class DocumentationDiagnosticsTests(unittest.TestCase):
                     }
                 ],
             )
-            self.assertEqual(check_documentation_diagnostics.owned_failures(root), [])
+            self.assertEqual(check_documentation_diagnostics.owned_failures(
+                check_documentation_diagnostics.diagnostics_files(root)
+            ), [])
 
     def test_own_note_is_allowed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -65,7 +85,9 @@ class DocumentationDiagnosticsTests(unittest.TestCase):
                     }
                 ],
             )
-            self.assertEqual(check_documentation_diagnostics.owned_failures(root), [])
+            self.assertEqual(check_documentation_diagnostics.owned_failures(
+                check_documentation_diagnostics.diagnostics_files(root)
+            ), [])
 
 
 if __name__ == "__main__":

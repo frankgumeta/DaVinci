@@ -47,6 +47,7 @@ public struct DSActivityIndicator: View {
     }
 
     @Environment(\.dsTheme) private var theme
+    @Environment(\.locale) private var locale
 
     private let size: Size
     private let tint: Color?
@@ -72,7 +73,7 @@ public struct DSActivityIndicator: View {
     }
 
     internal var resolvedLabel: String {
-        label ?? DSLocalizedStrings.value(.loading)
+        label ?? DSLocalizedStrings.value(.loading, localeIdentifier: locale.identifier)
     }
 
     internal var accessibilityDescriptor: DSAccessibilityDescriptor {

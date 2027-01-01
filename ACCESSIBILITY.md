@@ -16,10 +16,10 @@ Automated tests currently verify:
 - rendered minimum dimensions of primary controls at 44×44pt;
 - Dynamic Type growth and representative AX3 layouts.
 
-SwiftUI does not expose its synthesized accessibility tree to this package's unit-test
-target. Before release, validate the actual tree with Accessibility Inspector and
-VoiceOver using the manual matrix below. Focus order, spoken localization, Switch
-Control, and Full Keyboard Access depend on the host app and remain manual checks.
+The [hosted suite](Docs/Support.md#ios-18-verification-for-20) checks live locale
+changes in the accessibility tree and taps the unpainted corners of a small
+icon button. Before release, verify focus order, spoken announcements, Switch
+Control and Full Keyboard Access in a host app using the manual matrix below.
 
 ## Color Contrast
 
@@ -95,9 +95,10 @@ frames remain identical to the other appearances.
 - ✅ Good: "Delete item", "Add to favorites", "Share post"
 - ❌ Bad: "Trash icon", "Star", "Square and arrow"
 
-DaVinci-owned accessibility states and actions are localized in English and
-Spanish. Consumer-provided labels, hints, validation messages, and visible text
-must be localized by the host application.
+DaVinci-owned accessibility labels, states and actions follow the SwiftUI
+environment locale in English and Spanish, including the segmented-control
+group label. The host app localizes its own labels, hints, validation messages
+and visible text.
 
 ### DSText
 

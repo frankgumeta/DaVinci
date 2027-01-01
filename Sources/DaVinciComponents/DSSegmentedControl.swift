@@ -66,6 +66,7 @@ public struct DSSegmentItem: Sendable {
 /// itself as a segmented control.
 public struct DSSegmentedControl: View, Sendable {
     @Environment(\.dsTheme) private var theme
+    @Environment(\.locale) private var locale
     @Environment(\.colorScheme) private var colorScheme
     @Binding private var selectedIndex: Int
     @Namespace private var animation
@@ -178,7 +179,10 @@ public struct DSSegmentedControl: View, Sendable {
     internal var minimumSegmentHitHeight: CGFloat { 44 }
 
     internal var accessibilityDescriptor: DSAccessibilityDescriptor {
-        DSAccessibilityDescriptor(label: "Segmented control", children: .contain)
+        DSAccessibilityDescriptor(
+            label: DSLocalizedStrings.value(.segmentedControl, localeIdentifier: locale.identifier),
+            children: .contain
+        )
     }
 
     private var resolvedStyle: DSSegmentedControlStyleResolver.ResolvedStyle {

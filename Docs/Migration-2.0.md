@@ -6,7 +6,8 @@ fail to compile against 2.0 rather than silently changing appearance. That is
 deliberate — a typography change that compiles but renders differently is harder
 to find than one the compiler points at.
 
-This guide covers every breaking change and the exact replacement for each.
+DaVinci 2.0.0 is prepared for stable release. See the
+[release checklist](2.0-Release-Checklist.md) for publication status.
 
 ## Toolchain requirement
 
@@ -22,7 +23,9 @@ or later.
 | `DSText.Role.title` | `DSText.Role.titleMedium` | Identical metrics, different Dynamic Type scaling — see below |
 | `theme.typography.title` | `theme.typography.titleMedium` | Same |
 | `DSButton` label typography | `typography.labelLarge` | Now applied automatically; smaller and lighter than before |
-| `DSPressableButtonStyle` (internal) | `DSPressableButtonStyle` (public) | Now usable from app code |
+
+`DSPressableButtonStyle` is now public. Apps can opt into the same press feedback
+for their own controls.
 
 ## 1. The `title` role was replaced by a three-step scale
 
@@ -49,7 +52,11 @@ DSText("Settings", role: .titleMedium)
 Text("Settings").dsTextStyle(theme.typography.titleMedium, family: theme.typography.family)
 ```
 
-### The one behavioural difference: Dynamic Type scaling
+In an exhaustive `switch` on `DSText.Role`, replace the `.title` case and handle
+`.titleLarge`, `.titleMedium`, `.titleSmall`, `.subheadline`, `.footnote`,
+`.labelLarge`, `.labelMedium` and `.labelSmall`. Group cases that share behavior.
+
+### Dynamic Type scaling
 
 This is the part a mechanical find-and-replace will miss. The removed `title`
 scaled relative to SwiftUI's `.title` text style; `titleMedium` scales relative to
@@ -80,7 +87,7 @@ slower growth of `.title2` is an improvement, because a 24pt title scaling on th
 
 ## 2. `DSButton` labels use the label family
 
-1.4 painted button labels with `typography.headline` (20/26, bold). 2.0 uses
+1.4 painted button labels with `typography.headline` (20/26, semibold). 2.0 uses
 `typography.labelLarge` (16/20, medium) at both `regular` and `compact` sizes.
 
 Buttons will render with visibly smaller, lighter text. Nothing to change at the
@@ -145,24 +152,20 @@ DSText(text, role: .body)
    new tokens.
 6. Update local and CI environments to Xcode 27.0 and Swift tools 6.4.
 
-### Alpha.2 remote image loading
+## Updating an exact alpha.2 pin to stable
 
-`DSRemoteImage` keeps its existing skeleton/shimmer and failure placeholder
-behavior. Alpha.2 adds an optional `loading` view-builder for screens that need
-custom transient content; the component crossfades to the decoded image and
-respects Reduce Motion. No migration is required for existing initializers.
-
-`DSButton` keeps its current regular full-width default. No width API or button
-snapshot migration is included in this alpha; constrain the button's containing
-layout when a screen needs a narrower available area.
-
-## Pinning the pre-release
-
-`2.0.0-alpha.2` carries the current 2.0 public API. The local release gates now cover
-previews, gallery screens, snapshots, list performance baselines, accessibility
-tests, DocC, and API drift. Publication still
-depends on the release checklist and an approved tag. Pin the alpha exactly:
+After `v2.0.0` is published, replace `exact: "2.0.0-alpha.2"` with:
 
 ```swift
-.package(url: "https://github.com/frankgumeta/DaVinci.git", exact: "2.0.0-alpha.2")
+.package(url: "https://github.com/frankgumeta/DaVinci.git", exact: "2.0.0")
 ```
+
+In an Xcode project, keep the **Exact Version** rule and change its version to
+`2.0.0`. Resolve again, verify that `Package.resolved` records `2.0.0`, and
+commit the updated requirement and resolution in the consumer. Set the app's
+deployment target to iOS 18.0 or later before building.
+
+Alpha.2 already includes the new title roles, the regular full-width
+`DSButton` and the optional `DSRemoteImage` loading builder. Existing alpha.2
+call sites carry over. Build and test the consumer and review buttons, rows,
+segments, remote images and accessibility in the app's own theme and locale.
