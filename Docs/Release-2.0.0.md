@@ -1,9 +1,8 @@
 # DaVinci 2.0.0 release notes
 
-> DaVinci 2.0.0 is prepared for stable release. Publication is pending the
-> [release checklist](2.0-Release-Checklist.md).
+Released on 2027-01-01.
 
-DaVinci 2.0 is the planned stable line after the 1.4 pre-adoption exception. It
+DaVinci 2.0 is the stable line after the 1.4 pre-adoption exception. It
 requires Xcode 27.0, Swift tools 6.4, Swift 6 language mode, and sets iOS 18.0
 as the deployment target. CI uses the iOS 27 SDK for current visual validation.
 

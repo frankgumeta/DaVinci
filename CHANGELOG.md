@@ -10,7 +10,7 @@ except where a release documents an explicit pre-adoption exception.
 
 <!-- Reserved for compatible adjustments after 2.0.0. -->
 
-## [2.0.0] - RELEASE DATE PENDING
+## [2.0.0] - 2027-01-01
 
 ### Added
 - A three-step title scale, label roles, attributed text, surface styles, list
