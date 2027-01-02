@@ -19,13 +19,10 @@ requirement; it does not require a matching iOS deployment target. See the
 [compatibility matrix](Docs/Compatibility.md) for the supported toolchain and test
 strategy.
 
-DaVinci 2.0.0 is prepared for stable release. Publication is pending the
-[release checklist](Docs/2.0-Release-Checklist.md), and `2.0.0-rc.1` remains the
-evaluation build. Version 1.4 remains long-term support. See the
+DaVinci 2.0.0 is the current stable release. Version 1.4 remains long-term
+support; to upgrade from it, follow the [migration guide](Docs/Migration-2.0.md).
+See also the [release notes](Docs/Release-2.0.0.md),
 [support policy](Docs/Support.md) and [security policy](SECURITY.md).
-
-The planned `v2.0.0` tag will be the immutable publication point for the stable
-package.
 
 ## Features
 
@@ -46,7 +43,7 @@ Add DaVinci to your project using Xcode:
 1. Open your project in Xcode
 2. Select **File** → **Add Package Dependencies...**
 3. Enter the repository URL (or local path for development)
-4. Choose **Exact Version** and enter `2.0.0-rc.1` for evaluation.
+4. Choose **Up to Next Major Version** and enter `2.0.0`.
 5. Select the package products you need:
    - `DaVinciTokens` - Token system only
    - `DaVinciComponents` - Components (includes Tokens)
@@ -56,7 +53,7 @@ Or add it to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/frankgumeta/DaVinci.git", exact: "2.0.0-rc.1")
+    .package(url: "https://github.com/frankgumeta/DaVinci.git", from: "2.0.0")
 ],
 targets: [
     .target(
@@ -68,8 +65,8 @@ targets: [
 ]
 ```
 
-The example pins the release candidate. After the stable tag is published and
-verified, production consumers can use `from: "2.0.0"`.
+Projects that still target iOS 17 can stay on the LTS line with
+`.upToNextMinor(from: "1.4.0")`.
 
 ## Quick Start
 

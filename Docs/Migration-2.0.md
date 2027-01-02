@@ -6,8 +6,8 @@ fail to compile against 2.0 rather than silently changing appearance. That is
 deliberate — a typography change that compiles but renders differently is harder
 to find than one the compiler points at.
 
-DaVinci 2.0.0 is prepared for stable release. See the
-[release checklist](2.0-Release-Checklist.md) for publication status.
+DaVinci 2.0.0 was published on 2027-01-01. See the
+[release notes](Release-2.0.0.md) for a summary.
 
 ## Toolchain requirement
 
@@ -154,7 +154,7 @@ DSText(text, role: .body)
 
 ## Updating an exact alpha.2 pin to stable
 
-After `v2.0.0` is published, replace `exact: "2.0.0-alpha.2"` with:
+Replace `exact: "2.0.0-alpha.2"` with:
 
 ```swift
 .package(url: "https://github.com/frankgumeta/DaVinci.git", exact: "2.0.0")

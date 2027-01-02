@@ -22,7 +22,7 @@ as the deployment target. CI uses the iOS 27 SDK for current visual validation.
 See [Migrating from 1.4 to 2.0](Migration-2.0.md). In particular, replace the
 removed `title` typography role, update exhaustive role switches, and review
 button and card snapshots for the intentional rendering changes. The guide also
-covers the exact pin change from alpha.2 after stable publication.
+covers the exact pin change from alpha.2.
 
 ## Compatibility and support
 

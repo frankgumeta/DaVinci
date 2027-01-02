@@ -47,7 +47,7 @@ iPhone type.
 
 ## Development and LTS toolchains
 
-The 2.0 development line requires Xcode 27.0 and Swift tools 6.4 and raises the
+The 2.0 line requires Xcode 27.0 and Swift tools 6.4 and raises the
 iOS deployment target to 18.0. The 1.4.x LTS line remains on its dedicated
 `release/1.4.x` branch with its published Xcode 26.6 and Swift tools 6.3
 contract; fixes begin on the oldest affected supported line and are then

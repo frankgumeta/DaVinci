@@ -4,7 +4,7 @@
 
 | Version | Supported |
 |---|---|
-| 2.0.x | Planned once the stable release is published |
+| 2.0.x | Yes |
 | 1.4.x | Yes |
 | 1.3.x and earlier | No |
 
