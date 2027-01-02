@@ -1,6 +1,6 @@
 # Long-term support policy
 
-DaVinci 2.0.0 is prepared for stable release and publication is pending.
+DaVinci 2.0 is the current stable line, published on 2027-01-01.
 The 1.4 line remains the long-term-support branch. Moving from 1.4 to 2.0
 requires a [migration](Migration-2.0.md) because the API is source-breaking.
 
@@ -8,7 +8,7 @@ requires a [migration](Migration-2.0.md) because the API is source-breaking.
 
 | Version | Status | Scope |
 |---|---|---|
-| 2.0.x | Prepared; stable publication pending | Planned compatibility-preserving correctness, security, accessibility, and documentation fixes |
+| 2.0.x | Stable | Compatibility-preserving correctness, security, accessibility, and documentation fixes |
 | 1.4.x | LTS | Compatibility-preserving correctness, security, accessibility, documentation, and supported-toolchain fixes |
 | 1.3.x and earlier | Unsupported | Upgrade to the latest 1.4 patch release |
 
@@ -57,12 +57,12 @@ Active development has moved beyond 1.4, so maintenance fixes for the LTS line a
 based on a dedicated `release/1.4.x` branch and merged back into the development
 line rather than being cut from it.
 
-The 2.0 development line uses Xcode 27.0, Swift tools 6.4, and Swift 6 language
+The 2.0 line uses Xcode 27.0, Swift tools 6.4, and Swift 6 language
 mode, and raises the deployment target to iOS 18.0. The published 1.4.x
 compatibility contract above is unchanged.
 
 ## The 2.0 stable line
 
-The `2.0.0` release is the intended stable API line. Publication is pending
-the [release checklist](2.0-Release-Checklist.md). The 1.4.x LTS branch remains
+The `2.0.0` release is the stable API line; see its
+[release notes](Release-2.0.0.md). The 1.4.x LTS branch remains
 available for consumers that cannot yet complete the migration.
