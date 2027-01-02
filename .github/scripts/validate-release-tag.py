@@ -26,7 +26,8 @@ def validate(tag: str, changelog: str) -> tuple[list[str], dict[str, str]]:
     channel = match.group("channel")
     iteration = match.group("iteration")
     version = f"{base_version}-{channel}.{iteration}" if channel else base_version
-    if f"## [{version}]" not in changelog:
+    heading = rf"^## \[{re.escape(version)}\](?: - [^\n]+)?[ \t]*$"
+    if not re.search(heading, changelog, re.MULTILINE):
         return [f"CHANGELOG.md is missing a heading for [{version}]"], {}
 
     return [], {

@@ -12,6 +12,55 @@ SPEC.loader.exec_module(MODULE)
 
 
 class DocumentationValidationTests(unittest.TestCase):
+    @staticmethod
+    def installation_example(requirement, url="https://github.com/frankgumeta/DaVinci.git"):
+        return (
+            "### Swift Package Manager\n\n"
+            "```swift\n"
+            "dependencies: [\n"
+            f'    .package(url: "{url}", {requirement})\n'
+            "]\n"
+            "```\n"
+        )
+
+    def test_prerelease_requires_exact_pin_in_the_installation_example(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / ".github").mkdir()
+            (root / ".github" / "version-policy.json").write_text(
+                '{"stableDependencyVersion": "2.0.0", "currentPreRelease": "2.0.0-rc.1"}',
+                encoding="utf-8",
+            )
+            readme = root / "README.md"
+            exact = self.installation_example('exact: "2.0.0-rc.1"')
+            readme.write_text(exact, encoding="utf-8")
+            self.assertEqual(MODULE.validate_release_floor(root), [])
+            for example in (
+                self.installation_example('from: "2.0.0-rc.1"'),
+                self.installation_example('from: "2.0.0"'),
+                self.installation_example('exact: "2.0.0-rc.1"', "https://example.com/DaVinci.git"),
+                exact.replace("dependencies:", "// dependencies:"),
+                f"<!--\n{exact}-->\n",
+                exact.replace("### Swift Package Manager", "### Other examples"),
+            ):
+                with self.subTest(example=example):
+                    readme.write_text(example + '\nUse `exact: "2.0.0-rc.1"`.', encoding="utf-8")
+                    self.assertTrue(MODULE.validate_release_floor(root))
+
+    def test_stable_version_in_prose_does_not_validate_an_old_example(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / ".github").mkdir()
+            (root / ".github" / "version-policy.json").write_text(
+                '{"stableDependencyVersion": "2.0.0", "currentPreRelease": null}',
+                encoding="utf-8",
+            )
+            (root / "README.md").write_text(
+                self.installation_example('exact: "2.0.0-rc.1"') + '\nUse `from: "2.0.0"`.',
+                encoding="utf-8",
+            )
+            self.assertTrue(MODULE.validate_release_floor(root))
+
     def test_detects_removed_api_in_nested_docs(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -39,7 +88,7 @@ class DocumentationValidationTests(unittest.TestCase):
                 '{"stableDependencyVersion": "1.4.0"}', encoding="utf-8"
             )
             (root / "README.md").write_text(
-                'from: "1.4.0"\n'
+                self.installation_example('from: "1.4.0"') + '\n'
                 'DSText("Save", role: .titleMedium) {}\n'
                 'DSTextStyle(size: 24, lineHeight: 30, weight: .bold, relativeTo: .title2)\n'
                 'DSButton("Save", appearance: .primary) {}',

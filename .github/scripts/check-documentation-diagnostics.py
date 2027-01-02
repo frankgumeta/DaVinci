@@ -23,9 +23,9 @@ def source_path(source: str) -> str:
     return unquote(parsed.path) if parsed.scheme == "file" else source
 
 
-def owned_failures(root: Path) -> list[str]:
+def owned_failures(files: list[Path]) -> list[str]:
     failures: list[str] = []
-    for path in diagnostics_files(root):
+    for path in files:
         payload = json.loads(path.read_text(encoding="utf-8"))
         for diagnostic in payload.get("diagnostics", []):
             severity = diagnostic.get("severity", "").lower()
@@ -48,14 +48,19 @@ def main() -> int:
         print(f"DocC diagnostics directory does not exist: {root}", file=sys.stderr)
         return 2
 
-    failures = owned_failures(root)
+    files = diagnostics_files(root)
+    if not files:
+        print(f"No DocC diagnostics files found under: {root}", file=sys.stderr)
+        return 2
+
+    failures = owned_failures(files)
     if failures:
         print("DocC diagnostics failed:", file=sys.stderr)
         for failure in failures:
             print(f"- {failure}", file=sys.stderr)
         return 1
 
-    print(f"DocC diagnostics passed ({len(diagnostics_files(root))} diagnostics files scanned)")
+    print(f"DocC diagnostics passed ({len(files)} diagnostics files scanned)")
     return 0
 
 

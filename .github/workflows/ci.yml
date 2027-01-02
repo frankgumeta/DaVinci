@@ -8,6 +8,7 @@ on:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
   DAVINCI_XCODE_VERSION: '27.0'
   DAVINCI_XCODE_BUILD: '27A266a'
   DAVINCI_SWIFT_VERSION: '6.4'
@@ -65,7 +66,7 @@ jobs:
     - name: Validate Package Contract
       run: python3 .github/scripts/check-package-contract.py
 
-    - name: Test Coverage Reporter
+    - name: Test Validation Scripts
       run: python3 -m unittest discover -s .github/scripts/tests -v
 
     - name: Validate Documentation Examples
@@ -90,6 +91,7 @@ jobs:
       with:
         name: snapshot-failures
         path: .build/snapshot-failures/
+        include-hidden-files: true
         if-no-files-found: ignore
         retention-days: 14
         
@@ -146,8 +148,8 @@ jobs:
         xcodebuild docbuild \
           -scheme DaVinci-Package \
           -destination 'generic/platform=iOS Simulator' \
-          -derivedDataPath .build
-        python3 .github/scripts/check-documentation-diagnostics.py .build
+          -derivedDataPath .build/docc
+        python3 .github/scripts/check-documentation-diagnostics.py .build/docc
 
     - name: Build External Consumer
       run: bash .github/scripts/check-external-consumer.sh

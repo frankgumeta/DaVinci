@@ -98,7 +98,8 @@ struct DSAccessibilityTests {
             selectedIndex: .constant(0)
         ).accessibilityDescriptor
 
-        #expect(control.label == "Segmented control")
+        let label = DSLocalizedStrings.value(.segmentedControl, localeIdentifier: Locale.current.identifier)
+        #expect(control.label == label)
         #expect(control.children == .contain)
         #expect(selected.label == "Week")
         #expect(selected.traits.contains(.isButton))

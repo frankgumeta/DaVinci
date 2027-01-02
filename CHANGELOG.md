@@ -10,11 +10,36 @@ except where a release documents an explicit pre-adoption exception.
 
 <!-- Reserved for compatible adjustments after 2.0.0. -->
 
+## [2.0.0] - 2027-01-01
+
+### Added
+- A three-step title scale, label roles, attributed text, surface styles, list
+  rows, activity indicators, button sizes and icon button shapes.
+- Public `DSPressableButtonStyle` for consistent press feedback in custom controls.
+- Custom loading content for `DSRemoteImage`.
+
+### Changed
+- Xcode 27.0, Swift tools 6.4 and an iOS 18.0 deployment target are required.
+- `DSButton` uses `labelLarge` instead of the semibold `headline` token.
+  `DSCard` uses continuous corners.
+
+### Fixed
+- Component-owned accessibility text observes the SwiftUI locale, including
+  the segmented-control label in English and Spanish.
+- Small icon buttons have a 44-point tappable area around their 32-point artwork.
+- The `DSTextField` clear button announces its own label to VoiceOver instead of
+  repeating the field's label and value.
+
+### Removed
+- `DSTypography.title` and `DSText.Role.title`. See the
+  [migration guide](Docs/Migration-2.0.md) for replacements and Dynamic Type details.
+- Support for iOS 17. Consumers can stay on 1.4.x LTS.
+
 ## [2.0.0-rc.1] - 2026-09-23
 
 > **Release candidate.** DaVinci 2.0 is the supported post-1.4 API line; 1.4.x
 > remains available as the long-term-support branch. This candidate carries the
-> complete 2.0.0 content; the stable tag follows after approval.
+> API proposed for 2.0.0; the stable tag follows after approval.
 
 ### Added
 - Three-step title typography, label roles, attributed text, surface styles,
@@ -97,12 +122,11 @@ except where a release documents an explicit pre-adoption exception.
 - `DSButton.Size` with `regular` and `compact`, where `compact` paints below the
   44pt hit target while keeping the target itself intact
 - `DSIconButton.Shape` with `roundedRectangle` and `circle`
+- Public `DSPressableButtonStyle` with a configurable press animation duration
 
 ### Changed
 - **Breaking:** `DSButton` labels now use `typography.labelLarge` (16/20, medium)
-  at both sizes, where 2.0 previously used `typography.headline` (20/26, bold)
-- **Breaking:** `DSPressableButtonStyle` is now `public`, and its `duration`
-  parameter is part of the supported surface
+  at both sizes, where 2.0 previously used `typography.headline` (20/26, semibold)
 - `DSCard` corners use continuous curvature, changing the rendered corner shape
 - `titleMedium` scales relative to `.title2`, whereas the removed `title` scaled
   relative to `.title`. Metrics are identical at the default Dynamic Type size;

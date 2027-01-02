@@ -28,6 +28,7 @@ import DaVinciTokens
 public struct DSActionRow<Content: View>: View {
 
     @Environment(\.dsTheme) private var theme
+    @Environment(\.locale) private var locale
 
     private let content: Content
     private let isDisabled: Bool
@@ -75,7 +76,7 @@ public struct DSActionRow<Content: View>: View {
     internal var accessibilityDescriptor: DSAccessibilityDescriptor {
         DSAccessibilityDescriptor(
             label: accessibilityLabel,
-            value: isLoading ? DSLocalizedStrings.value(.loading) : nil,
+            value: isLoading ? DSLocalizedStrings.value(.loading, localeIdentifier: locale.identifier) : nil,
             hint: accessibilityHint,
             traits: .isButton,
             isEnabled: isInteractive,
@@ -112,6 +113,7 @@ public struct DSActionRow<Content: View>: View {
 public struct DSSelectableRow<Leading: View, Content: View>: View {
 
     @Environment(\.dsTheme) private var theme
+    @Environment(\.locale) private var locale
 
     private let isSelected: Bool
     private let isDisabled: Bool
@@ -158,7 +160,7 @@ public struct DSSelectableRow<Leading: View, Content: View>: View {
     }
 
     internal var selectionValue: String {
-        DSLocalizedStrings.value(isSelected ? .selected : .notSelected)
+        DSLocalizedStrings.value(isSelected ? .selected : .notSelected, localeIdentifier: locale.identifier)
     }
 
     internal var resolvedTraits: AccessibilityTraits {

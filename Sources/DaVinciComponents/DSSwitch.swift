@@ -39,6 +39,7 @@ import DaVinciTokens
 /// ```
 public struct DSSwitch: View, Sendable {
     @Environment(\.dsTheme) private var theme
+    @Environment(\.locale) private var locale
     @Binding private var isOn: Bool
 
     private let label: String?
@@ -117,15 +118,15 @@ public struct DSSwitch: View, Sendable {
 
     internal var accessibilityDescriptor: DSAccessibilityDescriptor {
         DSAccessibilityDescriptor(
-            label: accessibilityLabel ?? label ?? DSLocalizedStrings.value(.toggle),
-            value: DSLocalizedStrings.value(isOn ? .toggleOn : .toggleOff),
+            label: resolvedAccessibilityLabel,
+            value: DSLocalizedStrings.value(isOn ? .toggleOn : .toggleOff, localeIdentifier: locale.identifier),
             traits: .isToggle,
             isEnabled: !isDisabled
         )
     }
 
     internal var resolvedAccessibilityLabel: String {
-        accessibilityDescriptor.label ?? DSLocalizedStrings.value(.toggle)
+        accessibilityLabel ?? label ?? DSLocalizedStrings.value(.toggle, localeIdentifier: locale.identifier)
     }
 }
 

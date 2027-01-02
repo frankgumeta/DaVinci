@@ -54,6 +54,7 @@ public struct DSRemoteImage: View {
     // MARK: - Properties
 
     @Environment(\.dsTheme) private var theme
+    @Environment(\.locale) private var locale
     @Environment(\.dsImageLoader) private var loader
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -242,19 +243,21 @@ public struct DSRemoteImage: View {
     }
 
     internal static func resolveAccessibilityLabel(
-        phase: AccessibilityPhase, customLabel: String?, url: URL?
+        phase: AccessibilityPhase, customLabel: String?, url: URL?, localeIdentifier: String? = nil
     ) -> String {
         switch phase {
         case .loading:
-            return customLabel ?? DSLocalizedStrings.value(.imageLoading)
+            return customLabel ?? DSLocalizedStrings.value(.imageLoading, localeIdentifier: localeIdentifier)
         case .success:
             return customLabel ?? DSLocalizedStrings.value(
-                url != nil ? .imageRemote : .imagePlaceholder
+                url != nil ? .imageRemote : .imagePlaceholder,
+                localeIdentifier: localeIdentifier
             )
         case .failure:
             // A missing URL is not a failure: nothing was ever requested.
             return customLabel ?? DSLocalizedStrings.value(
-                url != nil ? .imageFailed : .imagePlaceholder
+                url != nil ? .imageFailed : .imagePlaceholder,
+                localeIdentifier: localeIdentifier
             )
         }
     }
@@ -263,23 +266,28 @@ public struct DSRemoteImage: View {
         phase: AccessibilityPhase,
         customLabel: String?,
         url: URL?,
-        isDecorative: Bool
+        isDecorative: Bool,
+        localeIdentifier: String? = nil
     ) -> DSAccessibilityDescriptor {
         let value: String?
         let traits: AccessibilityTraits
         switch phase {
         case .loading:
-            value = DSLocalizedStrings.value(.loading)
+            value = DSLocalizedStrings.value(.loading, localeIdentifier: localeIdentifier)
             traits = .updatesFrequently
         case .success:
             value = nil
             traits = .isImage
         case .failure:
-            value = url != nil ? DSLocalizedStrings.value(.imageFailedValue) : nil
+            value = url.map { _ in
+                DSLocalizedStrings.value(.imageFailedValue, localeIdentifier: localeIdentifier)
+            }
             traits = .isImage
         }
         return DSAccessibilityDescriptor(
-            label: resolveAccessibilityLabel(phase: phase, customLabel: customLabel, url: url),
+            label: resolveAccessibilityLabel(
+                phase: phase, customLabel: customLabel, url: url, localeIdentifier: localeIdentifier
+            ),
             value: value,
             traits: traits,
             isHidden: isDecorative
@@ -299,7 +307,8 @@ public struct DSRemoteImage: View {
             phase: accessibilityPhase,
             customLabel: label,
             url: url,
-            isDecorative: isDecorative
+            isDecorative: isDecorative,
+            localeIdentifier: locale.identifier
         )
     }
 

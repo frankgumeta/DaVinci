@@ -1,8 +1,8 @@
 {
   "stableDependencyVersion": "2.0.0",
   "developmentVersion": "2.0.0",
-  "currentPreRelease": null,
-  "minimumIOS": "17.0",
+  "currentPreRelease": "2.0.0-rc.1",
+  "minimumIOS": "18.0",
   "swiftTools": "6.4",
   "swiftLanguage": "6",
   "xcode": "27.0"

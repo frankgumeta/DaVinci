@@ -26,6 +26,15 @@ class ReleaseTagTests(unittest.TestCase):
         self.assertEqual(metadata["prerelease"], "false")
         self.assertEqual(metadata["channel"], "stable")
 
+    def test_stable_heading_accepts_pending_date(self):
+        errors, metadata = MODULE.validate("v2.0.0", "## [2.0.0] - RELEASE DATE PENDING\n")
+        self.assertEqual(errors, [])
+        self.assertEqual(metadata["version"], "2.0.0")
+
+    def test_heading_in_prose_is_not_release_metadata(self):
+        errors, _ = MODULE.validate("v2.0.0", "Example: ## [2.0.0]\n")
+        self.assertTrue(errors)
+
     def test_malformed_tag_fails(self):
         errors, _ = MODULE.validate("v2.0", self.CHANGELOG)
         self.assertEqual(len(errors), 1)

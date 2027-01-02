@@ -5,7 +5,7 @@
 ![DaVinci Framework Icon](assets/davinci-framework-icon.svg)
 
 [![Swift](https://img.shields.io/badge/Swift-6.4-orange.svg)](https://swift.org)
-[![Platform](https://img.shields.io/badge/Platform-iOS%2017%2B-blue.svg)](https://developer.apple.com)
+[![Platform](https://img.shields.io/badge/Platform-iOS%2018%2B-blue.svg)](https://developer.apple.com)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/frankgumeta/DaVinci/actions/workflows/ci.yml/badge.svg)](https://github.com/frankgumeta/DaVinci/actions/workflows/ci.yml)
 
@@ -19,12 +19,13 @@ requirement; it does not require a matching iOS deployment target. See the
 [compatibility matrix](Docs/Compatibility.md) for the supported toolchain and test
 strategy.
 
-Version 2.0.0 is the stable line and version 1.4 remains long-term support. See
-the [support policy](Docs/Support.md) and [security policy](SECURITY.md) for
-their compatibility and maintenance contracts.
+DaVinci 2.0.0 is prepared for stable release. Publication is pending the
+[release checklist](Docs/2.0-Release-Checklist.md), and `2.0.0-rc.1` remains the
+evaluation build. Version 1.4 remains long-term support. See the
+[support policy](Docs/Support.md) and [security policy](SECURITY.md).
 
-The 2.0 line uses the Xcode 27 contract documented below. The `v2.0.0` tag is
-the immutable publication point for the stable package.
+The planned `v2.0.0` tag will be the immutable publication point for the stable
+package.
 
 ## Features
 
@@ -45,7 +46,8 @@ Add DaVinci to your project using Xcode:
 1. Open your project in Xcode
 2. Select **File** → **Add Package Dependencies...**
 3. Enter the repository URL (or local path for development)
-4. Select the package products you need:
+4. Choose **Exact Version** and enter `2.0.0-rc.1` for evaluation.
+5. Select the package products you need:
    - `DaVinciTokens` - Token system only
    - `DaVinciComponents` - Components (includes Tokens)
    - `DaVinciGallery` - Visual gallery (includes Tokens + Components)
@@ -54,7 +56,7 @@ Or add it to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/frankgumeta/DaVinci.git", from: "2.0.0")
+    .package(url: "https://github.com/frankgumeta/DaVinci.git", exact: "2.0.0-rc.1")
 ],
 targets: [
     .target(
@@ -66,9 +68,8 @@ targets: [
 ]
 ```
 
-The previous alpha can be evaluated by pinning it explicitly with
-`.package(..., exact: "2.0.0-alpha.2")`; production consumers should use the
-stable `from: "2.0.0"` requirement above.
+The example pins the release candidate. After the stable tag is published and
+verified, production consumers can use `from: "2.0.0"`.
 
 ## Quick Start
 
@@ -473,9 +474,10 @@ Snapshots are stored in `Tests/DaVinciComponentsTests/__Snapshots__/` and cover 
 
 The comparator treats channel deltas up to `2/255` as rendering noise and accepts at
 most 0.5% differing pixels with a 0.1% normalized mean channel difference. When a
-comparison fails, expected, received, and visual diff images are written to
-`.build/snapshot-failures/`. CI uploads that directory as the `snapshot-failures`
-artifact on failed runs.
+comparison fails, each attempt writes expected, received, and visual diff images
+to its own directory under `.build/snapshot-failures/`. CI uploads snapshots on
+failed runs. The release workflow uploads snapshots with the test log and
+result bundle, including when a retry passes.
 
 Snapshot rendering fixes the canvas size, 2x scale, `en_US_POSIX` locale, UTC time
 zone, theme, and color scheme. Layout defaults to left-to-right and Dynamic Type

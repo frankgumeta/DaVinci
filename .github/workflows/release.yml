@@ -10,6 +10,7 @@ permissions:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
   DAVINCI_XCODE_VERSION: '27.0'
   DAVINCI_XCODE_BUILD: '27A266a'
   DAVINCI_SWIFT_VERSION: '6.4'
@@ -22,6 +23,8 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
 
     - name: Validate release tag and ancestry
       id: release-metadata
@@ -29,8 +32,8 @@ jobs:
         TAG_NAME: ${{ github.ref_name }}
         COMMIT_SHA: ${{ github.sha }}
       run: |
-        git fetch origin main --no-tags
-        git merge-base --is-ancestor origin/main "$COMMIT_SHA"
+        git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+        bash .github/scripts/check-release-ancestry.sh "$COMMIT_SHA"
         python3 .github/scripts/validate-release-tag.py "$TAG_NAME" \
           --github-output "$GITHUB_OUTPUT"
 
@@ -46,7 +49,7 @@ jobs:
     - name: Validate Package Contract
       run: python3 .github/scripts/check-package-contract.py
 
-    - name: Test Coverage Reporter
+    - name: Test Validation Scripts
       run: python3 -m unittest discover -s .github/scripts/tests -v
 
     - name: Validate Documentation Examples
@@ -58,13 +61,28 @@ jobs:
 
     - name: Run Tests
       run: |
+        set -o pipefail
+        mkdir -p .build
         xcodebuild test \
           -scheme DaVinci-Package \
           -destination 'platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}' \
           -retry-tests-on-failure \
           -enableCodeCoverage YES \
           -resultBundlePath .build/TestResults.xcresult \
-          -derivedDataPath .build
+          -derivedDataPath .build 2>&1 | tee .build/release-tests.log
+
+    - name: Upload Test Attempts
+      if: always() && steps.simulator.outcome == 'success'
+      uses: actions/upload-artifact@v7
+      with:
+        name: release-test-attempts-${{ github.run_attempt }}
+        path: |
+          .build/TestResults.xcresult
+          .build/release-tests.log
+          .build/snapshot-failures/
+        include-hidden-files: true
+        if-no-files-found: error
+        retention-days: 14
 
     - name: Enforce Product Code Coverage
       run: |
@@ -91,8 +109,8 @@ jobs:
         xcodebuild docbuild \
           -scheme DaVinci-Package \
           -destination 'generic/platform=iOS Simulator' \
-          -derivedDataPath .build
-        python3 .github/scripts/check-documentation-diagnostics.py .build
+          -derivedDataPath .build/docc
+        python3 .github/scripts/check-documentation-diagnostics.py .build/docc
 
     - name: Build External Consumer
       run: bash .github/scripts/check-external-consumer.sh

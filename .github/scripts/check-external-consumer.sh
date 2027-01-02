@@ -3,6 +3,7 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/../.." && pwd)"
+package_identity="$(basename "$root" | tr '[:upper:]' '[:lower:]')"
 consumer_dir="$(mktemp -d)"
 trap 'rm -rf "$consumer_dir"' EXIT
 
@@ -15,15 +16,15 @@ import PackageDescription
 
 let package = Package(
     name: "DaVinciConsumer",
-    platforms: [.iOS(.v17)],
+    platforms: [.iOS(.v18)],
     dependencies: [.package(path: "$root")],
     targets: [
         .executableTarget(
             name: "DaVinciConsumer",
             dependencies: [
-                .product(name: "DaVinciTokens", package: "DaVinci"),
-                .product(name: "DaVinciComponents", package: "DaVinci"),
-                .product(name: "DaVinciGallery", package: "DaVinci")
+                .product(name: "DaVinciTokens", package: "$package_identity"),
+                .product(name: "DaVinciComponents", package: "$package_identity"),
+                .product(name: "DaVinciGallery", package: "$package_identity")
             ]
         )
     ],
@@ -31,7 +32,7 @@ let package = Package(
 )
 EOF
 
-cat > "$consumer_dir/Sources/DaVinciConsumer/main.swift" <<'EOF'
+cat > "$consumer_dir/Sources/DaVinciConsumer/ConsumerApp.swift" <<'EOF'
 import SwiftUI
 import DaVinciTokens
 import DaVinciComponents
@@ -67,7 +68,6 @@ EOF
         -scheme DaVinciConsumer \
         -destination 'generic/platform=iOS Simulator' \
         -derivedDataPath "$consumer_dir/.build" \
-        IPHONEOS_DEPLOYMENT_TARGET=18.0 \
         CODE_SIGNING_ALLOWED=NO
 )
 
